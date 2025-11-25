@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crea tu tablero de manifestación digital">
+    <meta name="theme-color" content="#a78bfa">
+    <title>Vision Board - Tablero de Manifestación</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #a78bfa;
+            --primary-dark: #8b5cf6;
+            --secondary: #fbbf24;
+            --accent-pink: #f9a8d4;
+            --text-primary: #2d1b4e;
+            --text-secondary: #7c5fa3;
+            --text-light: #a78bfa;
+            --border: rgba(167, 139, 250, 0.2);
+            --surface-glass: rgba(255, 255, 255, 0.7);
+            --surface-hover: rgba(255, 255, 255, 0.95);
+            --shadow-md: 0 8px 24px rgba(167, 139, 250, 0.15);
+            --shadow-lg: 0 16px 48px rgba(167, 139, 250, 0.2);
+            --shadow-xl: 0 24px 64px rgba(167, 139, 250, 0.25);
+            --shadow-glow: 0 0 40px rgba(251, 191, 36, 0.3);
+            --gradient-primary: linear-gradient(135deg, #fbbf24 0%, #f472b6 50%, #a78bfa 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 50%, #ddd6fe 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(251, 191, 36, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(167, 139, 250, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .header {
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1.25rem 2rem;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.5;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .menu-btn {
+            background: var(--surface-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            background: var(--surface-hover);
+            transform: scale(1.05);
+        }
+
+        .menu-btn span {
+            width: 20px;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 340px;
+            height: 100vh;
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid var(--border);
+            box-shadow: var(--shadow-xl);
+            z-index: 200;
+            transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-content {
+            padding: 2.5rem 2rem;
+        }
+
+        .close-sidebar {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            background: var(--surface-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            font-size: 1.75rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-sidebar:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: var(--surface-hover);
+        }
+
+        .sidebar-nav {
+            margin-top: 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.25rem 1.5rem;
+            background: var(--surface-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item:hover {
+            transform: translateX(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-item.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .nav-icon {
+            font-size: 1.75rem;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            min-height: calc(100vh - 90px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .view-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .view-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+        }
+
+        .view-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+
+        .view-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 5rem 3rem;
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .empty-icon {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .empty-state h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .empty-state p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-primary {
+            padding: 1.125rem 2.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-secondary {
+            padding: 1.125rem 2.5rem;
+            background: var(--surface-glass);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .goal-card {
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .goal-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .goal-content {
+            padding: 2rem;
+        }
+
+        .goal-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 0.625rem 1.25rem;
+            background: var(--surface-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .goal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .goal-description {
+            font-size: 0.975rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .goal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .goal-btn {
+            flex: 1;
+            padding: 0.875rem;
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .goal-btn-edit {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .goal-btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .goal-btn-delete {
+            background: var(--surface-glass);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .goal-btn-delete:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+
+        .form-section {
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.75rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .category-card {
+            cursor: pointer;
+        }
+
+        .category-card input {
+            display: none;
+        }
+
+        .category-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 1.75rem 1.25rem;
+            background: var(--surface-glass);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .category-card input:checked + .category-content {
+            background: var(--gradient-primary);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .category-icon {
+            font-size: 2.75rem;
+        }
+
+        .category-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: var(--surface-glass);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.1);
+        }
+
+        .upload-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 2rem;
+            background: var(--surface-glass);
+            border: 2px dashed var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+        }
+
+        .upload-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(150px);
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px);
+            color: var(--text-primary);
+            padding: 1.25rem 2.5rem;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            font-weight: 600;
+            z-index: 1000;
+            transition: transform 0.4s ease;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+            }
+            
+            .view-title {
+                font-size: 2.5rem;
+            }
+            
+            .board-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            }
+            
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">✨ Vision Board</h1>
+            <button class="menu-btn" id="menuBtn" aria-label="Menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <button class="close-sidebar" id="closeSidebar">&times;</button>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="board">
+                    <span class="nav-icon">🎯</span>
+                    <span>Mi Tablero</span>
+                </button>
+                <button class="nav-item" data-view="add">
+                    <span class="nav-icon">➕</span>
+                    <span>Agregar Meta</span>
+                </button>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Vista: Tablero -->
+        <section id="boardView" class="view active">
+            <div class="view-header">
+                <h2 class="view-title">Mi Tablero de Manifestación</h2>
+                <p class="view-subtitle">Visualiza tus metas y sueños cada día</p>
+            </div>
+            
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">🌟</div>
+                <h3>Tu tablero está vacío</h3>
+                <p>Comienza agregando tu primera meta</p>
+                <button class="btn-primary" onclick="switchView('add')">Agregar Meta</button>
+            </div>
+
+            <div id="boardGrid" class="board-grid" style="display: none;"></div>
+        </section>
+
+        <!-- Vista: Agregar Meta -->
+        <section id="addView" class="view">
+            <div class="view-header">
+                <h2 class="view-title">Nueva Meta</h2>
+                <p class="view-subtitle">Define lo que deseas manifestar</p>
+            </div>
+
+            <form id="goalForm">
+                <div class="form-section">
+                    <h3 class="form-section-title">Categoría</h3>
+                    <div class="category-grid">
+                        <label class="category-card">
+                            <input type="radio" name="category" value="home" required>
+                            <div class="category-content">
+                                <span class="category-icon">🏡</span>
+                                <span class="category-name">Casa</span>
+                            </div>
+                        </label>
+                        <label class="category-card">
+                            <input type="radio" name="category" value="travel" required>
+                            <div class="category-content">
+                                <span class="category-icon">✈️</span>
+                                <span class="category-name">Viajes</span>
+                            </div>
+                        </label>
+                        <label class="category-card">
+                            <input type="radio" name="category" value="love" required>
+                            <div class="category-content">
+                                <span class="category-icon">💕</span>
+                                <span class="category-name">Amor</span>
+                            </div>
+                        </label>
+                        <label class="category-card">
+                            <input type="radio" name="category" value="fitness" required>
+                            <div class="category-content">
+                                <span class="category-icon">💪</span>
+                                <span class="category-name">Salud</span>
+                            </div>
+                        </label>
+                        <label class="category-card">
+                            <input type="radio" name="category" value="business" required>
+                            <div class="category-content">
+                                <span class="category-icon">💼</span>
+                                <span class="category-name">Negocios</span>
+                            </div>
+                        </label>
+                        <label class="category-card">
+                            <input type="radio" name="category" value="wealth" required>
+                            <div class="category-content">
+                                <span class="category-icon">💰</span>
+                                <span class="category-name">Abundancia</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Imagen (Opcional)</h3>
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                    <div class="upload-area" onclick="document.getElementById('imageUpload').click()">
+                        <div class="upload-icon">📷</div>
+                        <p style="font-weight: 600; margin-bottom: 0.5rem;">Sube una imagen</p>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">JPG, PNG o GIF</p>
+                    </div>
+                    <div id="imagePreview" style="display: none; margin-top: 1rem;"></div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Descripción</h3>
+                    <div class="form-group">
+                        <label class="form-label">Título de tu meta</label>
+                        <input type="text" id="goalTitle" class="form-input" placeholder="Ej: Mi casa ideal" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Afirmación en primera persona</label>
+                        <textarea id="goalDescription" class="form-textarea" rows="4" placeholder="Ej: Vivo en una hermosa casa donde me siento feliz..." required></textarea>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button type="button" class="btn-secondary" onclick="switchView('board')">Cancelar</button>
+                    <button type="submit" class="btn-primary">Agregar al Tablero</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Estado
+        let goals = [];
+        let currentImage = null;
+
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('App iniciada');
+            loadGoals();
+            renderBoard();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Menu
+            const menuBtn = document.getElementById('menuBtn');
+            const closeSidebar = document.getElementById('closeSidebar');
+            
+            if (menuBtn) {
+                menuBtn.addEventListener('click', toggleSidebar);
+            }
+            
+            if (closeSidebar) {
+                closeSidebar.addEventListener('click', toggleSidebar);
+            }
+            
+            // Navegación
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const view = this.getAttribute('data-view');
+                    switchView(view);
+                    toggleSidebar();
+                });
+            });
+
+            // Formulario
+            const form = document.getElementById('goalForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    handleSubmit(e);
+                });
+            }
+            
+            // Imagen
+            const imageUpload = document.getElementById('imageUpload');
+            if (imageUpload) {
+                imageUpload.addEventListener('change', handleImageUpload);
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar) {
+                sidebar.classList.toggle('active');
+            }
+        }
+
+        function switchView(viewName) {
+            console.log('Cambiando a vista:', viewName);
+            
+            // Ocultar todas las vistas
+            const views = document.querySelectorAll('.view');
+            views.forEach(function(v) {
+                v.classList.remove('active');
+            });
+            
+            // Mostrar vista seleccionada
+            const targetView = document.getElementById(viewName + 'View');
+            if (targetView) {
+                targetView.classList.add('active');
+            }
+            
+            // Actualizar navegación
+            document.querySelectorAll('.nav-item').forEach(function(item) {
+                item.classList.remove('active');
+                if (item.getAttribute('data-view') === viewName) {
+                    item.classList.add('active');
+                }
+            });
+            
+            window.scrollTo(0, 0);
+        }
+
+        function loadGoals() {
+            const saved = localStorage.getItem('visionBoardGoals');
+            if (saved) {
+                goals = JSON.parse(saved);
+            }
+        }
+
+        function saveGoals() {
+            localStorage.setItem('visionBoardGoals', JSON.stringify(goals));
+        }
+
+        function handleImageUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    currentImage = event.target.result;
+                    const preview = document.getElementById('imagePreview');
+                    preview.innerHTML = '<img src="' + currentImage + '" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow-lg);">';
+                    preview.style.display = 'block';
+                    showToast('Imagen cargada correctamente');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            console.log('Formulario enviado');
+            
+            // Obtener valores
+            const category = document.querySelector('input[name="category"]:checked');
+            const title = document.getElementById('goalTitle').value;
+            const description = document.getElementById('goalDescription').value;
+            
+            // Validar
+            if (!category) {
+                showToast('Por favor selecciona una categoría');
+                return;
+            }
+            
+            if (!title || !description) {
+                showToast('Por favor completa todos los campos');
+                return;
+            }
+            
+            // Crear meta
+            const goal = {
+                id: Date.now().toString(),
+                category: category.value,
+                title: title,
+                description: description,
+                image: currentImage || getDefaultImage(category.value),
+                createdAt: new Date().toISOString()
+            };
+            
+            console.log('Meta creada:', goal);
+            
+            // Guardar
+            goals.push(goal);
+            saveGoals();
+            
+            // Limpiar formulario
+            document.getElementById('goalForm').reset();
+            currentImage = null;
+            const preview = document.getElementById('imagePreview');
+            if (preview) {
+                preview.style.display = 'none';
+                preview.innerHTML = '';
+            }
+            
+            // Mostrar mensaje y volver al tablero
+            showToast('¡Meta agregada exitosamente! ✨');
+            
+            setTimeout(function() {
+                switchView('board');
+                renderBoard();
+            }, 500);
+        }
+
+        function getDefaultImage(category) {
+            const colors = {
+                home: '%23667eea,%23764ba2',
+                travel: '%234facfe,%2300f2fe',
+                love: '%23f093fb,%23f5576c',
+                fitness: '%23fa709a,%23fee140',
+                business: '%23667eea,%23764ba2',
+                wealth: '%23ffd89b,%2319547b'
+            };
+            
+            const icons = {
+                home: '🏡', travel: '✈️', love: '💕',
+                fitness: '💪', business: '💼', wealth: '💰'
+            };
+            
+            const [c1, c2] = colors[category].split(',');
+            const icon = icons[category];
+            
+            return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:${c1}'/%3E%3Cstop offset='100%25' style='stop-color:${c2}'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23g)'/%3E%3Ctext x='200' y='150' font-size='80' text-anchor='middle' dominant-baseline='middle'%3E${icon}%3C/text%3E%3C/svg%3E`;
+        }
+
+        function renderBoard() {
+            const grid = document.getElementById('boardGrid');
+            const empty = document.getElementById('emptyState');
+            
+            console.log('Renderizando tablero. Metas:', goals.length);
+            
+            if (goals.length === 0) {
+                empty.style.display = 'block';
+                grid.style.display = 'none';
+                return;
+            }
+            
+            empty.style.display = 'none';
+            grid.style.display = 'grid';
+            
+            let html = '';
+            for (let i = 0; i < goals.length; i++) {
+                const goal = goals[i];
+                html += '<div class="goal-card">';
+                html += '<img src="' + goal.image + '" alt="' + goal.title + '" class="goal-image">';
+                html += '<div class="goal-content">';
+                html += '<div class="goal-category">';
+                html += '<span>' + getCategoryIcon(goal.category) + '</span>';
+                html += '<span>' + getCategoryName(goal.category) + '</span>';
+                html += '</div>';
+                html += '<h3 class="goal-title">' + goal.title + '</h3>';
+                html += '<p class="goal-description">' + goal.description + '</p>';
+                html += '<div class="goal-actions">';
+                html += '<button class="goal-btn goal-btn-delete" onclick="deleteGoal(\'' + goal.id + '\')">Eliminar</button>';
+                html += '</div>';
+                html += '</div>';
+                html += '</div>';
+            }
+            
+            grid.innerHTML = html;
+        }
+
+        function getCategoryIcon(cat) {
+            const icons = {
+                'home': '🏡',
+                'travel': '✈️',
+                'love': '💕',
+                'fitness': '💪',
+                'business': '💼',
+                'wealth': '💰'
+            };
+            return icons[cat] || '✨';
+        }
+
+        function getCategoryName(cat) {
+            const names = {
+                'home': 'Casa',
+                'travel': 'Viajes',
+                'love': 'Amor',
+                'fitness': 'Salud',
+                'business': 'Negocios',
+                'wealth': 'Abundancia'
+            };
+            return names[cat] || 'Otro';
+        }
+
+        function deleteGoal(id) {
+            if (confirm('¿Estás seguro de que deseas eliminar esta meta?')) {
+                goals = goals.filter(function(g) {
+                    return g.id !== id;
+                });
+                saveGoals();
+                renderBoard();
+                showToast('Meta eliminada');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = '✨ ' + message;
+            toast.classList.add('show');
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
